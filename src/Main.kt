@@ -9,6 +9,8 @@ fun main() {
     Day3().partTwo("day_3_example_part_2")
     Day4().partOne("day_4_example")
     Day4().partTwo("day_4_example_part_2")
+    Day5().partOne("day_5_example")
+    Day5().partTwo("day_5_example")
 }
 
 fun input(file: String): List<String> {
