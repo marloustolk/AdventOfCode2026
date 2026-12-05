@@ -27,13 +27,13 @@ class Day3 {
                             if (xDiff <= 0) continue
 
                             val pointB = Point(y + yDiff, x + xDiff)
-                            if (!exists(pointB, trees)) continue
+                            if (notExists(pointB, trees)) continue
 
                             val pointC = Point(pointB.y + xDiff, pointB.x - yDiff)
-                            if (!exists(pointC, trees)) continue
+                            if (notExists(pointC, trees)) continue
 
                             val pointD = Point(pointC.y - yDiff, pointC.x - xDiff)
-                            if (!exists(pointD, trees)) continue
+                            if (notExists(pointD, trees)) continue
 
                             squares++
                         }
@@ -51,10 +51,10 @@ class Day3 {
         print(file, partTwo, squares.toString())
     }
 
-    private fun exists(
+    private fun notExists(
         pointB: Point,
         trees: List<List<Int>>
-    ): Boolean = pointB.y >= (trees.size) || trees[pointB.y].indexOf(pointB.x) >= 0
+    ): Boolean = pointB.y >= (trees.size) || trees[pointB.y].indexOf(pointB.x) < 0
     
     class Point(var y: Int, var x: Int)
 }
